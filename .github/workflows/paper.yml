@@ -1,0 +1,44 @@
+name: paper-trading
+on:
+  schedule:
+    # Several tries each hour: GitHub often starts scheduled runs late, and a call
+    # made more than 12 minutes into the candle is not counted.
+    - cron: "1,4,7,10 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: paper-trading
+jobs:
+  trade:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Open the results branch
+        run: |
+          if git ls-remote --exit-code origin paper-results >/dev/null; then
+            git worktree add -B paper-results results origin/paper-results
+          else
+            git worktree add --detach results
+            git -C results checkout -q --orphan paper-results
+            git -C results rm -rfq .
+          fi
+      - name: Trade on paper
+        env:
+          CANDLE_AI_LEDGER: ${{ github.workspace }}/results/calls.jsonl
+        run: python paper_once.py
+      - name: Save results
+        working-directory: results
+        run: |
+          git add calls.jsonl SUMMARY.md
+          git diff --cached --quiet && exit 0
+          git -c user.name="github-actions[bot]" \
+              -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+              commit -qm "Record paper trades"
+          git push -q origin paper-results

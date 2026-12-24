@@ -50,6 +50,12 @@ The scoreboard says `NOT PROVEN` until there are 200 settled calls and profit
 after fees stays above zero with its error margin. Even then it is only past
 performance.
 
+## Live paper record
+
+A scheduled workflow paper-trades BTCUSDT 1h and publishes every call on the
+[`paper-results` branch](../../tree/paper-results), wins and losses alike, until
+200 trades have settled. Hours where GitHub starts the run too late are not counted.
+
 ## Command line
 
     python3 candle_ai.py backtest BTCUSDT 1h
