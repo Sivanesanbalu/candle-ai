@@ -8,6 +8,6 @@ All: no settled calls
 By symbol:
 By side:
 By confidence:
-Waiting: 1. Not counted (late, flat, expired): 0.
+Waiting: 1. Not counted (late, flat, expired): 1.
 NOT PROVEN: 0 of 200 settled calls needed.
 ```
