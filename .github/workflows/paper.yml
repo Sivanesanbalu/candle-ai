@@ -1,18 +1,18 @@
 name: paper-trading
 on:
   schedule:
-    # Several tries each hour: GitHub often starts scheduled runs late, and a call
-    # made more than 12 minutes into the candle is not counted.
-    - cron: "1,4,7,10 * * * *"
+    # Backup only: each run starts the next one. This restarts the chain if it breaks.
+    - cron: "7 * * * *"
   workflow_dispatch:
 permissions:
   contents: write
+  actions: write   # to start the next run
 concurrency:
   group: paper-trading
 jobs:
   trade:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 355
     steps:
       - uses: actions/checkout@v4
         with:
@@ -29,16 +29,8 @@ jobs:
             git -C results checkout -q --orphan paper-results
             git -C results rm -rfq .
           fi
-      - name: Trade on paper
+      - name: Trade on paper, every hour
         env:
           CANDLE_AI_LEDGER: ${{ github.workspace }}/results/calls.jsonl
-        run: python paper_once.py
-      - name: Save results
-        working-directory: results
-        run: |
-          git add calls.jsonl SUMMARY.md
-          git diff --cached --quiet && exit 0
-          git -c user.name="github-actions[bot]" \
-              -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
-              commit -qm "Record paper trades"
-          git push -q origin paper-results
+          GH_TOKEN: ${{ github.token }}
+        run: bash paper_loop.sh

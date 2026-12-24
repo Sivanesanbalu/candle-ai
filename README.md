@@ -52,9 +52,10 @@ performance.
 
 ## Live paper record
 
-A scheduled workflow paper-trades BTCUSDT 1h and publishes every call on the
+A GitHub Actions workflow paper-trades BTCUSDT 1h and publishes every call on the
 [`paper-results` branch](../../tree/paper-results), wins and losses alike, until
-200 trades have settled. Hours where GitHub starts the run too late are not counted.
+200 trades have settled. Each run lasts about 5.5 hours and starts the next one.
+Hours missed or called too late are not counted.
 
 ## Command line
 
