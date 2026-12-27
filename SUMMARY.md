@@ -4,15 +4,15 @@ Pretend money only. Not financial advice.
 
 ```
 Paper record, fee 0.20% per round trip
-All: 73 calls, 49.3% right, -0.214% per trade after fees (+/- 0.110)
+All: 74 calls, 50.0% right, -0.212% per trade after fees (+/- 0.108)
 By symbol:
-  BTCUSDT 1h: 73 calls, 49.3% right, -0.214% per trade after fees (+/- 0.110)
+  BTCUSDT 1h: 74 calls, 50.0% right, -0.212% per trade after fees (+/- 0.108)
 By side:
   GREEN: 13 calls, 61.5% right, -0.166% per trade after fees (+/- 0.237)
-  RED: 60 calls, 46.7% right, -0.224% per trade after fees (+/- 0.124)
+  RED: 61 calls, 47.5% right, -0.222% per trade after fees (+/- 0.122)
 By confidence:
-  50%+: 67 calls, 49.3% right, -0.202% per trade after fees (+/- 0.116)
+  50%+: 68 calls, 50.0% right, -0.200% per trade after fees (+/- 0.114)
   55%+: 6 calls, 50.0% right, -0.347% per trade after fees (+/- 0.363)
 Waiting: 1. Not counted (late, flat, expired): 1.
-NOT PROVEN: 73 of 200 settled calls needed.
+NOT PROVEN: 74 of 200 settled calls needed.
 ```
