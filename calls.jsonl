@@ -198,4 +198,4 @@
 {"symbol": "BTCUSDT", "interval": "1h", "after": 1798826400, "made": 1798830038.0096836, "call": "RED", "confidence": 0.5114, "gross": -0.15236105571441172, "outcome": "wrong"}
 {"symbol": "BTCUSDT", "interval": "1h", "after": 1798830000, "made": 1798833637.9430566, "call": "RED", "confidence": 0.5592, "gross": 0.4630287908980013, "outcome": "right"}
 {"symbol": "BTCUSDT", "interval": "1h", "after": 1798833600, "made": 1798837238.4735627, "call": "RED", "confidence": 0.5308, "gross": 2.0773795538993833, "outcome": "right"}
-{"symbol": "BTCUSDT", "interval": "1h", "after": 1798837200, "made": 1798840838.0344522, "call": "GREEN", "confidence": 0.5176}
+{"symbol": "BTCUSDT", "interval": "1h", "after": 1798837200, "made": 1798840838.0344522, "call": "GREEN", "confidence": 0.5176, "gross": -0.5558079781037506, "outcome": "wrong"}
